@@ -1,0 +1,129 @@
+{
+  "best_params": {
+    "mlp": {
+      "hidden_units": 256,
+      "dropout": 0.1,
+      "learning_rate": 0.001
+    },
+    "cnn": {
+      "base_channels": 32,
+      "dropout": 0.3,
+      "learning_rate": 0.001
+    },
+    "svm": {
+      "C": 5.0,
+      "gamma": "scale"
+    },
+    "rf": {
+      "n_estimators": 100,
+      "max_depth": null,
+      "max_features": "sqrt"
+    }
+  },
+  "final_comparison": [
+    {
+      "Model": "CNN",
+      "Selected hyperparameters": "channels=32, dropout=0.3, lr=0.001",
+      "accuracy": 0.9409529377375037,
+      "macro_precision": 0.9320197038476563,
+      "macro_recall": 0.936483664879601,
+      "macro_f1": 0.9334215780784081,
+      "weighted_f1": 0.9405643607841467,
+      "Train time (s)": 71.76567419999992,
+      "Inference time (s)": 0.7310928000006243
+    },
+    {
+      "Model": "RBF-SVM",
+      "Selected hyperparameters": "PCA=100, C=5, gamma=scale",
+      "accuracy": 0.8719672610347852,
+      "macro_precision": 0.8630114863269787,
+      "macro_recall": 0.8514465333085195,
+      "macro_f1": 0.856658806876363,
+      "weighted_f1": 0.8718854445670065,
+      "Train time (s)": 2.930247799999961,
+      "Inference time (s)": 1.6832806000002165
+    },
+    {
+      "Model": "MLP",
+      "Selected hyperparameters": "h=256, dropout=0.1, lr=0.001",
+      "accuracy": 0.8447822274188833,
+      "macro_precision": 0.8358266637724222,
+      "macro_recall": 0.8209011151261063,
+      "macro_f1": 0.825532512181248,
+      "weighted_f1": 0.8437554671144614,
+      "Train time (s)": 7.7444360999998025,
+      "Inference time (s)": 0.022383499999705236
+    },
+    {
+      "Model": "Random forest",
+      "Selected hyperparameters": "trees=100, depth=None, max_features=sqrt",
+      "accuracy": 0.8371821104940076,
+      "macro_precision": 0.8392005443329504,
+      "macro_recall": 0.7931133682236355,
+      "macro_f1": 0.808396827645473,
+      "weighted_f1": 0.833690330154769,
+      "Train time (s)": 4.990775799999938,
+      "Inference time (s)": 0.056972899999891524
+    }
+  ],
+  "per_class_f1": {
+    "Basophil": {
+      "MLP": 0.6793349168646081,
+      "CNN": 0.8972332015810277,
+      "RBF-SVM": 0.7418032786885246,
+      "Random forest": 0.6105769230769231
+    },
+    "Eosinophil": {
+      "MLP": 0.948051948051948,
+      "CNN": 0.9871382636655949,
+      "RBF-SVM": 0.9374505146476643,
+      "Random forest": 0.9139700078926598
+    },
+    "Erythroblast": {
+      "MLP": 0.8518518518518519,
+      "CNN": 0.9575163398692811,
+      "RBF-SVM": 0.8888888888888888,
+      "Random forest": 0.8595317725752508
+    },
+    "Immature granulocytes": {
+      "MLP": 0.7085811384876806,
+      "CNN": 0.8710247349823321,
+      "RBF-SVM": 0.7571189279731994,
+      "Random forest": 0.7063369397217929
+    },
+    "Lymphocyte": {
+      "MLP": 0.816,
+      "CNN": 0.9299610894941635,
+      "RBF-SVM": 0.8625,
+      "Random forest": 0.8378947368421052
+    },
+    "Monocyte": {
+      "MLP": 0.7411167512690355,
+      "CNN": 0.8655616942909761,
+      "RBF-SVM": 0.753731343283582,
+      "Random forest": 0.6351931330472103
+    },
+    "Neutrophil": {
+      "MLP": 0.8739985433357611,
+      "CNN": 0.96,
+      "RBF-SVM": 0.9171023151605676,
+      "Random forest": 0.9068592057761733
+    },
+    "Platelet": {
+      "MLP": 0.9853249475890985,
+      "CNN": 0.9989373007438895,
+      "RBF-SVM": 0.9946751863684771,
+      "Random forest": 0.9968119022316685
+    }
+  },
+  "pca_explained_variance": 0.9047994017601013,
+  "mlp_best_epoch": 15,
+  "cnn_best_epoch": 7,
+  "cnn_test_errors": 202,
+  "mean_class_misclassification_rate": {
+    "MLP": 0.17909888487389364,
+    "CNN": 0.063516335120399,
+    "RBF-SVM": 0.14855346669148045,
+    "Random forest": 0.20688663177636446
+  }
+}
